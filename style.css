@@ -1,0 +1,33 @@
+:root{--sea:#5fd0d6;--card:#fff8e8;--ink:#17352c;--sand:#f6d991;--leaf:#38a86b;--coral:#ff7a6b;--sun:#ffd23f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#14606b;--card:#173a33;--ink:#f3fbe9;color-scheme:dark}}
+:root[data-theme=dark]{--sea:#14606b;--card:#173a33;--ink:#f3fbe9;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);color:var(--ink);font:20px/1.5 "Space Mono","DejaVu Sans Mono",monospace}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px;background:var(--card)}
+h1{font-size:26px;margin:0 auto 0 0}
+button{font:700 20px "Space Mono",monospace;color:#17352c;background:var(--sun);border:3px solid #17352c;border-radius:18px;padding:10px 18px;box-shadow:0 6px 0 #17352c;cursor:pointer}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 #17352c}
+button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+main{max-width:1100px;margin:auto;padding:20px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.isle{all:unset;cursor:pointer;text-align:center;font-weight:700;perspective:700px}
+.isle:focus-visible{outline:4px solid var(--coral)}
+.land{position:relative;height:170px;margin:30px 10px 26px;border-radius:50%;background:radial-gradient(var(--c1) 55%,var(--sand) 58%);transform:rotateX(38deg);transform-style:preserve-3d;box-shadow:0 22px 0 #b98b4e,0 40px 20px #0004;transition:transform .25s}
+.isle:hover .land{transform:rotateX(28deg) translateY(-8px)}
+.up{position:absolute;transform:translate(-50%,-85%) rotateX(-38deg);transform-origin:bottom;font-size:52px;filter:drop-shadow(0 8px 3px #0005);pointer-events:none}
+.locked .land{filter:grayscale(.85) brightness(1.1)}
+.shake{animation:sh .4s}@keyframes sh{25%{translate:-10px}75%{translate:10px}}
+.trail{position:relative;height:760px;border-radius:70px;background:radial-gradient(circle at 30% 20%,#6fd48f,var(--leaf));border:14px solid var(--sand);box-shadow:0 20px 0 #b98b4e}
+.trail svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;transform:translate(-50%,-50%);width:150px;text-align:center}
+.stop button{width:100%;font-size:18px;padding:8px}
+.stop button:disabled{background:#c7ccc9;cursor:not-allowed}
+.next button{animation:hop 1s infinite alternate}@keyframes hop{to{translate:0 -10px}}
+.deco{position:absolute;font-size:64px;filter:drop-shadow(0 10px 3px #0004)}
+.panel{background:var(--card);border-radius:30px;padding:28px;text-align:center;box-shadow:0 14px 0 #0002;max-width:760px;margin:auto}
+.big{font-size:100px;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:20px 0}
+.flip{width:190px;height:170px;background:var(--card);box-shadow:0 8px 0 #17352c;color:var(--ink)}
+.fb{min-height:60px;font-weight:700}
+.conf{position:fixed;top:-20px;font-size:28px;animation:fall 1.8s linear forwards;pointer-events:none}@keyframes fall{to{translate:0 105vh;rotate:360deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
