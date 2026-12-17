@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đảo Rừng Tiếng Anh</title>
+<meta name="claude:search" content="Game học tiếng Anh cho trẻ em trên bản đồ các đảo rừng nhiệt đới kiểu 3D pop-up. Bé đi qua từng trạm để lật thẻ từ, nghe chọn hình, ghép câu và mở rương kho báu.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--sea:#5fd0d6;--card:#fff8e8;--ink:#17352c;--sand:#f6d991;--leaf:#38a86b;--coral:#ff7a6b;--sun:#ffd23f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#14606b;--card:#173a33;--ink:#f3fbe9;color-scheme:dark}}
+:root[data-theme=dark]{--sea:#14606b;--card:#173a33;--ink:#f3fbe9;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);color:var(--ink);font:20px/1.5 "Space Mono","DejaVu Sans Mono",monospace}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px;background:var(--card)}
+h1{font-size:26px;margin:0 auto 0 0}
+button{font:700 20px "Space Mono",monospace;color:#17352c;background:var(--sun);border:3px solid #17352c;border-radius:18px;padding:10px 18px;box-shadow:0 6px 0 #17352c;cursor:pointer}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 #17352c}
+button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+main{max-width:1100px;margin:auto;padding:20px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.isle{all:unset;cursor:pointer;text-align:center;font-weight:700;perspective:700px}
+.isle:focus-visible{outline:4px solid var(--coral)}
+.land{position:relative;height:170px;margin:30px 10px 26px;border-radius:50%;background:radial-gradient(var(--c1) 55%,var(--sand) 58%);transform:rotateX(38deg);transform-style:preserve-3d;box-shadow:0 22px 0 #b98b4e,0 40px 20px #0004;transition:transform .25s}
+.isle:hover .land{transform:rotateX(28deg) translateY(-8px)}
+.up{position:absolute;transform:translate(-50%,-85%) rotateX(-38deg);transform-origin:bottom;font-size:52px;filter:drop-shadow(0 8px 3px #0005);pointer-events:none}
+.locked .land{filter:grayscale(.85) brightness(1.1)}
+.shake{animation:sh .4s}@keyframes sh{25%{translate:-10px}75%{translate:10px}}
+.trail{position:relative;height:1100px;border-radius:70px;background:radial-gradient(circle at 30% 20%,#6fd48f,var(--leaf));border:14px solid var(--sand);box-shadow:0 20px 0 #b98b4e}
+.trail svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;transform:translate(-50%,-50%);width:150px;text-align:center}
+.stop button{width:100%;font-size:18px;padding:8px}
+.stop button:disabled{background:#c7ccc9;cursor:not-allowed}
+.next button{animation:hop 1s infinite alternate}@keyframes hop{to{translate:0 -10px}}
+.deco{position:absolute;font-size:64px;filter:drop-shadow(0 10px 3px #0004)}
+.panel{background:var(--card);border-radius:30px;padding:28px;text-align:center;box-shadow:0 14px 0 #0002;max-width:760px;margin:auto}
+input,select,textarea{font:inherit;max-width:100%;margin:6px;padding:8px}textarea{width:100%}td{padding:4px 10px}
+.big{font-size:100px;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:20px 0}
+.flip{width:190px;height:170px;background:var(--card);box-shadow:0 8px 0 #17352c;color:var(--ink)}
+.fb{min-height:60px;font-weight:700}
+.conf{position:fixed;top:-20px;font-size:28px;animation:fall 1.8s linear forwards;pointer-events:none}@keyframes fall{to{translate:0 105vh;rotate:360deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{position:relative;text-align:center;padding:40px 20px 90px;border-radius:40px;overflow:hidden;background:linear-gradient(#bdf0ff 0 50%,#38a86b 50% 72%,#f6d991 72% 82%,#2bb8c4 82%);color:#17352c;box-shadow:0 18px 0 #0002}
+.hero h2{font-size:clamp(28px,5vw,48px);margin:8px 0;line-height:1.2}
+.hero p{background:#fff8e8;display:table;margin:14px auto;padding:4px 14px;border-radius:14px}
+.hero button{font-size:28px;background:#ff7a6b}
+.mascot{font-size:120px;line-height:1.3;filter:drop-shadow(0 16px 6px #0005)}
+.leaf{position:absolute;font-size:clamp(48px,11vw,130px)}
+.hero h2,.hero p,.hero button,.mascot{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<header><h1>🌴 Đảo Rừng Tiếng Anh</h1><span id="stars"></span><button id="snd">🔊</button><button id="unlock">👩‍🏫 Giáo viên</button><button id="todo">📋 Hôm nay</button><button id="pets">🐒 Linh vật</button><button id="hard">💪 Từ khó</button><button id="home">🗺️ Bản đồ</button></header>
+<main id="app"></main>
+<script>// DỮ LIỆU: thêm unit chỉ cần sửa ở đây. words: [từ, nghĩa, hình]; frames: [câu, nghĩa]
+const UNITS=[
+{name:"Hello",vi:"Cổng rừng chào đón",c1:"#ff9bbd",c2:"#8fd3ff",deco:["🌴","🌈","🎈"],
+ words:[["red","màu đỏ","🔴"],["blue","màu xanh dương","🔵"],["green","màu xanh lá","🟢"],["yellow","màu vàng","🟡"],["one","số một","1️⃣"],["two","số hai","2️⃣"]],
+ frames:[["My name is Lily","Tên mình là Lily"],["I like blue","Mình thích màu xanh"],["I am seven","Mình bảy tuổi"]]},
+{name:"School",vi:"Trường học trên cây",c1:"#b79cff",c2:"#ffd23f",deco:["🌴","🏫","🌺"],
+ words:[["book","quyển sách","📘"],["pen","bút mực","🖊️"],["bag","cặp sách","🎒"],["chair","cái ghế","🪑"],["ruler","thước kẻ","📏"],["pencil","bút chì","✏️"]],
+ frames:[["This is my book","Đây là sách của mình"],["I have a pen","Mình có một cây bút"],["Where is my bag","Cặp của mình đâu"]]},
+...[["Family","🏡"],["Farm","🐮"],["Picnic","🍌"],["Toys","🪁"],["Zoo","🦒"],["Sports","⚽"],["House","🏮"],["Holiday","🏖️"]].map(([n,e],i)=>({name:n,vi:"Unit "+(i+2)+" (chờ nạp bài)",c1:["#ff7a6b","#7ee0b5","#8fd3ff","#ff9bbd"][i%4],deco:["🌴",e,"🌿"],words:[],frames:[]}))
+];
+// Unit 2-9: "từ,nghĩa,hình|..." và "câu=nghĩa|..."
+[["mum,mẹ,👩|dad,bố,👨|baby,em bé,👶|grandma,bà,👵|grandpa,ông,👴","This is my mum=Đây là mẹ mình|I love my dad=Mình yêu bố"],
+["cow,con bò,🐮|duck,con vịt,🦆|pig,con lợn,🐷|horse,con ngựa,🐴|sheep,con cừu,🐑","I can see a duck=Mình thấy một con vịt|The pig is big=Con lợn to"],
+["banana,quả chuối,🍌|apple,quả táo,🍎|bread,bánh mì,🍞|milk,sữa,🥛|egg,quả trứng,🥚","I like apples=Mình thích táo|Can I have some milk=Cho mình xin ít sữa nhé"],
+["kite,con diều,🪁|ball,quả bóng,⚽|robot,người máy,🤖|car,ô tô,🚗|doll,búp bê,🪆","I have a kite=Mình có con diều|My robot is new=Người máy của mình mới"],
+["lion,sư tử,🦁|monkey,con khỉ,🐒|elephant,con voi,🐘|snake,con rắn,🐍|giraffe,hươu cao cổ,🦒","The lion is big=Sư tử to|I like monkeys=Mình thích khỉ"],
+["run,chạy,🏃|swim,bơi,🏊|jump,nhảy,🤸|ride,đạp xe,🚴|dance,múa,💃","I can swim=Mình biết bơi|Can you jump=Bạn nhảy được không"],
+["bed,cái giường,🛏️|bath,bồn tắm,🛁|sofa,ghế sô pha,🛋️|door,cái cửa,🚪|lamp,cái đèn,💡","The lamp is on=Đèn đang bật|Where is the bed=Cái giường ở đâu"],
+["beach,bãi biển,🏖️|sun,mặt trời,☀️|shell,vỏ sò,🐚|boat,con thuyền,⛵|fish,con cá,🐟","I can see a boat=Mình thấy con thuyền|The sun is hot=Mặt trời nóng"]
+].forEach(([w,f],i)=>{const n=UNITS[i+2];n.vi="Unit "+(i+2);n.words=w.split("|").map(x=>x.split(","));n.frames=f.split("|").map(x=>x.split("="))});
+</script>
+<script>const STOPS=[["🃏","Học từ",cards],["🎧","Nghe chọn hình",g=>quiz(g,"listen")],["👀","Nhìn chọn từ",g=>quiz(g,"look")],["🧩","Ghép câu",build],["💎","Kho báu",g=>quiz(g,"chest")]];
+let S={done:{}},all=false,mute=false,u=0;
+try{S=JSON.parse(localStorage.getItem("dao"))||S}catch(e){}
+const app=document.getElementById("app"),$=s=>app.querySelector(s);
+const save=()=>{try{localStorage.setItem("dao",JSON.stringify(S))}catch(e){}};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const passed=i=>STOPS.every((_,k)=>S.done[i+"-"+k]);
+const open=i=>UNITS[i].words.length&&(all||i==0||passed(i-1));
+const say=t=>{if(mute||!window.speechSynthesis)return;speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang="en-US";m.rate=.8;speechSynthesis.speak(m)};
+const total=()=>document.getElementById("stars").textContent="⭐ "+Object.values(S.done).reduce((a,b)=>a+b,0);
+function el(html){app.innerHTML=html;total();scrollTo(0,0)}
+function map(){
+ el(`<div class="map">${UNITS.map((n,i)=>`<button class="isle ${open(i)?"":"locked"}" data-i="${i}"><div class="land" style="--c1:${n.c1}">${n.deco.map((d,k)=>`<span class="up" style="left:${[22,52,79][k]}%;top:${[60,45,68][k]}%">${d}</span>`).join("")}</div>${passed(i)?"🚩":open(i)?"👇":"🔒"} ${n.name}<br><small>${n.vi}</small></button>`).join("")}</div><p class="fb" id="msg" role="status"></p>`);
+ app.querySelectorAll(".isle").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(open(i)){u=i;island()}else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");const t=UNITS[i].words.length?"Hãy chinh phục đảo trước nhé!":"Đảo này đang chờ cô nạp bài.";b.querySelector("small").textContent=t}});
+}
+function island(){
+ const n=UNITS[u],P=[[14,91],[48,87],[81,75],[50,62],[18,49],[47,37],[80,25],[45,11]];
+ const nx=STOPS.findIndex((_,k)=>!S.done[u+"-"+k]);
+ el(`<h2>${n.name}: ${n.vi}</h2><div class="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M14 91L48 87L81 75L50 62L18 49L47 37L80 25L45 11" fill="none" stroke="#f6d991" stroke-width="5" stroke-linecap="round"/></svg>
+ ${[[6,20],[82,6],[84,88],[5,66]].map(([x,y],k)=>`<span class="deco" style="left:${x}%;top:${y}%">${n.deco[k%3]}</span>`).join("")}
+ ${STOPS.map(([ic,name],k)=>{const s=S.done[u+"-"+k],ok=all||s||k==nx;return `<div class="stop ${k==nx?"next":""}" style="left:${P[k][0]}%;top:${P[k][1]}%">${k==nx?"<div style='font-size:52px'>${window.hero()}</div>":""}<button data-k="${k}" ${ok?"":"disabled"}>${ok?ic:"🔒"}<br>${name}</button>${"⭐".repeat(s||0)}</div>`}).join("")}</div>`);
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>STOPS[b.dataset.k][2](+b.dataset.k));
+}
+function win(k,ratio){
+ const s=ratio>=.9?3:ratio>=.7?2:1;S.done[u+"-"+k]=Math.max(s,S.done[u+"-"+k]||0);save();
+ el(`<div class="panel"><div class="big">${k==STOPS.length-1?"🏆":"🎉"}</div><h2>Con giỏi lắm!</h2><p>${"⭐".repeat(s)}</p><div class="row"><button id="re">Chơi lại</button><button id="go">Đi tiếp ➜</button></div></div>`);
+ $("#re").onclick=()=>STOPS[k][2](k);$("#go").onclick=k==STOPS.length-1?map:island;
+ for(let i=0;i<30;i++){const c=document.createElement("span");c.className="conf";c.textContent=["🌸","⭐","🍃"][i%3];c.style.left=Math.random()*95+"vw";c.style.animationDelay=Math.random()+"s";document.body.append(c);setTimeout(()=>c.remove(),3000)}
+}
+function cards(k){
+ const w=UNITS[u].words,seen=new Set();
+ el(`<div class="panel"><h2>Bấm từng thẻ để nghe và lật</h2><div class="row">${w.map((x,i)=>`<button class="flip" data-i="${i}"><span style="font-size:60px">${x[2]}</span><br>${x[0]}</button>`).join("")}</div><button id="ok" hidden>Xong rồi!</button></div>`);
+ app.querySelectorAll(".flip").forEach(b=>b.onclick=()=>{const x=w[b.dataset.i];say(x[0]);b.innerHTML=`<b>${x[0]}</b><br>${x[1]}`;seen.add(x[0]);if(seen.size==w.length)$("#ok").hidden=false});
+ $("#ok").onclick=()=>win(k,1);
+}
+function quiz(k,mode){
+ const w=UNITS[u].words,qs=mix(w).slice(0,5);let i=0,right=0;
+ (function ask(){
+  const q=qs[i],opts=mix([q,...mix(w.filter(x=>x!=q)).slice(0,2)]),hear=mode!="look";
+  el(`<div class="panel"><p>Câu ${i+1}/${qs.length}</p>${hear?`<button id="hear">🔊 Nghe lại</button>`:`<div class="big">${q[2]}</div>`}<div class="row">${opts.map((o,j)=>`<button data-j="${j}"><span style="font-size:${mode=="listen"?60:24}px">${mode=="listen"?o[2]:o[0]}</span></button>`).join("")}</div><p class="fb" role="status"></p><button id="nx" hidden>Câu tiếp ➜</button></div>`);
+  if(hear){say(q[0]);$("#hear").onclick=()=>say(q[0])}
+  let answered=false;
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=opts[b.dataset.j]==q;if(ok)right++;else{S.wrong=S.wrong||{};S.wrong[q[0]]=(S.wrong[q[0]]||0)+1;save()}say(q[0]);$(".fb").textContent=`${ok?"Đúng rồi!":"Gần đúng rồi, cố lên!"} ${q[2]} ${q[0]} nghĩa là ${q[1]}.`;$("#nx").hidden=false});
+  $("#nx").onclick=()=>++i<qs.length?ask():win(k,right/qs.length);
+ })();
+}
+function build(k){
+ const f=UNITS[u].frames;let i=0,errors=0;
+ (function ask(){
+  const [en,vi]=f[i],parts=en.split(" ");let got=[];
+  el(`<div class="panel"><p>Ghép câu: <b>${vi}</b></p><p class="fb" id="line">…</p><div class="row">${mix(parts).map(p=>`<button data-w="${p}">${p}</button>`).join("")}</div><p class="fb" id="msg" role="status"></p><button id="nx" hidden>Tiếp ➜</button></div>`);
+  app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
+   if(b.dataset.w==parts[got.length]){got.push(b.dataset.w);b.hidden=true;$("#line").textContent=got.join(" ");$("#msg").textContent="";if(got.length==parts.length){say(en);$("#msg").textContent=`Đúng rồi! "${en}" = ${vi}.`;$("#nx").hidden=false}}
+   else{errors++;$("#msg").textContent=`Thử lại nhé. Từ tiếp theo là "${parts[got.length]}".`}
+  });
+  $("#nx").onclick=()=>++i<f.length?ask():win(k,Math.max(0,1-errors/10));
+ })();
+}
+document.getElementById("home").onclick=map;
+document.getElementById("snd").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇":"🔊"};
+document.getElementById("unlock").onclick=e=>{all=!all;e.target.textContent=all?"🔒 Khoá lại":"🔓 Giáo viên";map()};
+map();
+</script>
+<script>// Trạm bổ sung theo bộ prompt: nhớ chữ, phát âm, nhiệm vụ, từ khó
+function letters(k){
+ const w=mix(UNITS[u].words).slice(0,5);let i=0,right=0;
+ (function ask(){
+  const [word,vi,pic]=w[i],p=Math.floor(Math.random()*word.length),c=word[p];
+  const opts=mix([c,...mix([..."abdemnopqrst"].filter(x=>x!=c.toLowerCase())).slice(0,2)]);let done=false;
+  el(`<div class="panel"><div class="big">${pic}</div><p>${vi}</p><h2>${word.slice(0,p)}_${word.slice(p+1)}</h2><div class="row">${opts.map(o=>`<button data-c="${o}">${o}</button>`).join("")}</div><p class="fb" id="msg"></p><button id="nx" hidden>Tiếp ➜</button></div>`);
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.c==c;if(ok)right++;else{S.wrong=S.wrong||{};S.wrong[word]=(S.wrong[word]||0)+1;save()}say(word);$("#msg").textContent=`${ok?"Đúng rồi!":"Cố lên nhé!"} Đáp án: ${word} = ${vi}.`;$("#nx").hidden=false});
+  $("#nx").onclick=()=>++i<w.length?ask():win(k,right/w.length);
+ })();
+}
+function speak(k){
+ const w=UNITS[u].words.slice(0,5);let i=0;
+ (function ask(){
+  const [word,vi,pic]=w[i];let rec,url;
+  el(`<div class="panel"><div class="big">${pic}</div><h2>${word}</h2><p>${vi}</p><div class="row"><button id="m">🔊 Nghe mẫu</button><button id="r">🎙️ Thu âm</button><button id="pl" hidden>▶ Nghe con đọc</button></div><p id="msg">Giọng của con không được lưu hay gửi đi.</p><button id="nx">Con đọc xong ➜</button></div>`);
+  $("#m").onclick=()=>say(word);
+  $("#r").onclick=async e=>{const b=e.currentTarget;if(rec&&rec.state=="recording"){rec.stop();b.textContent="🎙️ Thu lại";return}
+   try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),data=[],play=$("#pl");rec=new MediaRecorder(st);rec.ondataavailable=x=>data.push(x.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());url=URL.createObjectURL(new Blob(data));play.hidden=false};rec.start();b.textContent="⏹ Dừng"}
+   catch(x){$("#msg").textContent="Không mở được micro. Con cứ đọc to cùng ba mẹ nhé."}};
+  $("#pl").onclick=()=>new Audio(url).play();
+  $("#nx").onclick=()=>{if(rec&&rec.state=="recording")rec.stop();++i<w.length?ask():win(k,1)};
+ })();
+}
+function mission(k){
+ const [word,vi,pic]=mix(UNITS[u].words)[0];
+ el(`<div class="panel"><div class="big">${pic}</div><h2>Nhiệm vụ ngoài đời</h2><p>Con hãy tìm hoặc diễn tả "<b>${word}</b>" (${vi}), rồi nói to từ đó cho ba mẹ nghe.</p><button id="ok">Ba mẹ xác nhận đã làm ✅</button></div>`);
+ $("#ok").onclick=()=>win(k,1);
+}
+STOPS.splice(4,0,["✏️","Nhớ chữ",letters],["🎙️","Phát âm",speak],["🌏","Nhiệm vụ",mission]);
+const GUIDE=["Cho con bấm từng thẻ và đọc theo.","Để con nghe lại nhiều lần trước khi chọn.","Hỏi con: đây là gì?","Đọc cả câu cùng con sau khi ghép xong.","Cho con đọc từng chữ cái của từ.","Khen khi con chịu đọc, không cần đúng hoàn toàn.","Cùng con tìm đồ vật quanh nhà.","Để con tự làm, ba mẹ chỉ động viên."];
+const oldIsland=island;
+island=()=>{
+ oldIsland();
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,[ic,name,play]=STOPS[k];
+  el(`<div class="panel"><div class="big">${ic}</div><h2>Trạm ${k+1}: ${name}</h2><button id="go">Chơi!</button><details><summary>Hướng dẫn cho ba mẹ</summary><p>${GUIDE[k]}</p></details><button id="back">Về đảo</button></div>`);
+  $("#go").onclick=()=>play(k);$("#back").onclick=island});
+};
+function hard(){
+ const list=Object.keys(S.wrong||{}),words=UNITS.flatMap(n=>n.words).filter(x=>list.includes(x[0]));
+ el(`<div class="panel"><h2>Từ khó của con</h2><p>${words.length?"Bấm để nghe lại.":"Chưa có từ nào. Con làm tốt lắm!"}</p><div class="row">${words.map(x=>`<button data-s="${x[0]}">${x[2]} ${x[0]}<br>${x[1]}</button>`).join("")}</div></div>`);
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>say(b.dataset.s));
+}
+document.getElementById("hard").onclick=hard;
+</script>
+<script>const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const P=store("dao-p",{pet:"🐒",hat:"",own:[],log:[],tasks:[],pin:"",note:""});
+Object.entries(store("dao-units",{})).forEach(([i,d])=>Object.assign(UNITS[i],d));
+const keep=()=>put("dao-p",P),today=()=>new Date().toLocaleDateString("vi-VN");
+const clean=t=>t.replace(/[<>"&]/g,"").trim();
+window.hero=()=>P.hat+P.pet;
+let began=Date.now();
+STOPS.forEach(s=>{const f=s[2];s[2]=k=>{began=Date.now();f(k)}});
+const oldWin=win;
+win=(k,r)=>{P.log.push({d:today(),u,k,score:Math.round(r*100),sec:Math.round((Date.now()-began)/1000)});keep();oldWin(k,r)};
+const spent=()=>P.own.reduce((a,x)=>a+(x=="👑"?15:8),0);
+function pets(){
+ const have=Object.values(S.done).reduce((a,b)=>a+b,0)-spent();
+ el(`<div class="panel"><div class="big">${hero()}</div><h2>Chọn bạn đồng hành</h2><div class="row">${["🐒","🐯","🦜","🐘","🐸"].map(x=>`<button data-pet="${x}">${x}</button>`).join("")}</div><h2>Cửa hàng (còn ${have} ⭐)</h2><div class="row">${["🎩","🧢","🎀","👑"].map(x=>`<button data-hat="${x}">${x} ${P.own.includes(x)?"Đội":(x=="👑"?15:8)+"⭐"}</button>`).join("")}</div><p class="fb" id="msg"></p></div>`);
+ app.querySelectorAll("[data-pet]").forEach(b=>b.onclick=()=>{P.pet=b.dataset.pet;keep();pets()});
+ app.querySelectorAll("[data-hat]").forEach(b=>b.onclick=()=>{const x=b.dataset.hat;if(!P.own.includes(x)){if(have<(x=="👑"?15:8)){$("#msg").textContent="Con cần thêm sao nhé!";return}P.own.push(x)}P.hat=x;keep();pets()});
+}
+function todo(){
+ const n=P.log.filter(x=>x.d==today()).length;
+ el(`<div class="panel"><h2>Hôm nay con cần làm</h2><p>Qua 3 trạm: ${Math.min(n,3)}/3 ${n>=3?"✅":""}</p><progress max="3" value="${n}"></progress>${P.tasks.map((t,i)=>`<p><label><input type="checkbox" data-t="${i}" ${t.done?"checked":""}> ${t.text}</label></p>`).join("")}<p>${P.note?"💌 "+P.note:""}</p></div>`);
+ app.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{P.tasks[c.dataset.t].done=c.checked;keep()});
+}
+let inside=false;
+function teacher(){
+ if(!inside){
+  el(`<div class="panel"><h2>${P.pin?"Nhập mã PIN":"Tạo mã PIN mới"}</h2><input id="pin" type="password"><button id="ok">Vào</button><p id="msg"></p></div>`);
+  $("#ok").onclick=()=>{const v=$("#pin").value;if(!v)return;if(!P.pin){P.pin=v;keep()}if(v==P.pin){inside=true;teacher()}else $("#msg").textContent="Sai mã PIN."};return;
+ }
+ const rows=P.log.slice(-20).reverse().map(x=>`<tr><td>${x.d}</td><td>${UNITS[x.u].name}</td><td>${STOPS[x.k][1]}</td><td>${x.score}%</td><td>${x.sec}s</td></tr>`).join("");
+ const weak=Object.entries(S.wrong||{}).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>`${x[0]} (${x[1]})`).join(", ")||"chưa có";
+ el(`<div class="panel"><h2>Khu giáo viên</h2><button id="all">${all?"Khoá lại":"Mở khoá tất cả"}</button>
+ <h3>Kết quả gần đây</h3><div style="overflow-x:auto"><table>${rows||"<tr><td>Chưa có lượt làm</td></tr>"}</table></div><p>Từ hay sai: ${weak}</p><button id="rep">Tạo báo cáo</button>
+ <h3>Giao việc và lời nhắn</h3><input id="task" placeholder="Activity Book trang 5"><button id="add">Giao</button><input id="note" placeholder="Lời khen"><button id="send">Gửi</button>
+ <h3>Nạp từ (mỗi dòng: cat - con mèo)</h3><select id="unit">${UNITS.map((n,i)=>`<option value="${i}">${n.name}</option>`).join("")}</select><textarea id="list" rows="5"></textarea><button id="load">Lưu từ</button><p id="msg"></p><textarea id="out" rows="4" hidden></textarea></div>`);
+ $("#all").onclick=()=>{all=!all;teacher()};
+ $("#add").onclick=()=>{const t=clean($("#task").value);if(t){P.tasks.push({text:t});keep();$("#msg").textContent="Đã giao: "+t}};
+ $("#send").onclick=()=>{P.note=clean($("#note").value);keep();$("#msg").textContent="Đã lưu lời nhắn."};
+ $("#rep").onclick=()=>{const l=P.log.filter(x=>x.d==today()),o=$("#out");o.hidden=false;o.value=`Báo cáo ${today()}: con hoàn thành ${l.length} trạm${l.length?", điểm trung bình "+Math.round(l.reduce((a,x)=>a+x.score,0)/l.length)+"%":""}. Từ cần ôn: ${weak}.`};
+ $("#load").onclick=()=>{const words=$("#list").value.split("\n").map(l=>l.split("-").map(clean)).filter(x=>x[0]&&x[1]).map(x=>[x[0],x[1],"🔤"]);
+  if(words.length<3){$("#msg").textContent="Cần ít nhất 3 dòng đúng mẫu.";return}
+  const i=$("#unit").value,all_=store("dao-units",{});all_[i]={words};put("dao-units",all_);UNITS[i].words=words;$("#msg").textContent=`Đã lưu ${words.length} từ.`};
+}
+document.getElementById("unlock").onclick=teacher;
+document.getElementById("todo").onclick=todo;
+document.getElementById("pets").onclick=pets;
+function home(){
+ const stars=Object.values(S.done).reduce((a,b)=>a+b,0),next=UNITS.findIndex((_,i)=>!passed(i));
+ el(`<section class="hero">
+ <span class="leaf" style="left:2%;top:4%">🌴</span><span class="leaf" style="right:3%;top:8%">🌴</span><span class="leaf" style="left:8%;bottom:6%">🌺</span><span class="leaf" style="right:8%;bottom:4%">🦜</span>
+ <div class="mascot">${hero()}</div><h2>Cùng khám phá đảo rừng!</h2><p>Học tiếng Anh qua 10 hòn đảo phiêu lưu</p>
+ <button id="play">▶ ${stars?"Chơi tiếp":"Bắt đầu phiêu lưu"}</button>
+ <p>⭐ ${stars} sao. ${next<0?"Con đã chinh phục mọi đảo!":"Đảo đang đi: "+UNITS[next].name}</p></section>
+ <div class="row"><button id="h1">📋 Việc hôm nay</button><button id="h2">🐒 Linh vật của con</button><button id="h3">👩‍🏫 Giáo viên</button></div>`);
+ $("#play").onclick=map;$("#h1").onclick=todo;$("#h2").onclick=pets;$("#h3").onclick=teacher;
+}
+const title=document.querySelector("h1");title.style.cursor="pointer";title.tabIndex=0;
+title.onclick=home;title.onkeydown=e=>{if(e.key=="Enter")home()};
+home();
+</script>
+</body>
+</html>
